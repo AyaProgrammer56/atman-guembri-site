@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATMAN GUEMBRI - فن صناعة الكمبري الأصيل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1622365225732-233c402386b2?q=80&w=1974&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .product-card:hover .order-whatsapp-btn {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .order-whatsapp-btn {
+            transform: translateY(100%);
+            opacity: 0;
+            transition: all 0.3s ease-in-out;
+        }
+        :root {
+            /* Gnawa Color Palette */
+            --color-red: #d9251d;    /* Red */
+            --color-yellow: #fbbc05; /* Yellow */
+            --color-green: #34a853;  /* Green */
+            --color-black: #1a1a1a;  /* Black */
+            
+            --primary-color: var(--color-red);
+            --primary-hover: #b91c1c; /* Darker Red */
+        }
+        .bg-primary { background-color: var(--primary-color); }
+        .hover\:bg-primary-hover:hover { background-color: var(--primary-hover); }
+        .text-primary { color: var(--primary-color); }
+        .hover\:text-primary:hover { color: var(--primary-color); }
+        .step-icon {
+            background-color: var(--color-yellow);
+        }
+        .slider-container .slider-btn {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .slider-container:hover .slider-btn {
+            opacity: 1;
+        }
+        /* Animation for product cards */
+        .product-card {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .product-card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Main Content Container -->
+    <div id="main-content">
+        <!-- Header -->
+        <header class="bg-white shadow-md sticky top-0 z-50">
+            <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold text-primary">ATMAN GUEMBRI</a>
+                
+                <div class="hidden md:flex space-x-8 space-x-reverse items-center">
+                    <a href="#home" class="text-gray-700 hover:text-primary">الرئيسية</a>
+                    <a href="#products" class="text-gray-700 hover:text-primary">آلاتنا</a>
+                    <a href="#about" class="text-gray-700 hover:text-primary">عن صنعتنا</a>
+                    <a href="#process" class="text-gray-700 hover:text-primary">طريقة عملنا</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary">اتصل بنا</a>
+                </div>
+
+                <div class="flex items-center">
+                     <a href="https://wa.me/212612345678" target="_blank" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-full flex items-center transition duration-300">
+                        <i class="fab fa-whatsapp ml-2"></i>
+                        <span>اطلب الآن</span>
+                    </a>
+                    <button id="mobile-menu-button" class="md:hidden text-gray-700 focus:outline-none mr-4">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </nav>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white py-4">
+                <a href="#home" class="block text-center py-2 px-4 text-sm text-gray-700 hover:bg-red-50">الرئيسية</a>
+                <a href="#products" class="block text-center py-2 px-4 text-sm text-gray-700 hover:bg-red-50">آلاتنا</a>
+                <a href="#about" class="block text-center py-2 px-4 text-sm text-gray-700 hover:bg-red-50">عن صنعتنا</a>
+                <a href="#process" class="block text-center py-2 px-4 text-sm text-gray-700 hover:bg-red-50">طريقة عملنا</a>
+                <a href="#contact" class="block text-center py-2 px-4 text-sm text-gray-700 hover:bg-red-50">اتصل بنا</a>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero-bg h-[60vh] flex items-center justify-center text-white text-center">
+            <div class="container mx-auto px-6">
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-4 drop-shadow-lg">فن صناعة الكمبري الأصيل</h1>
+                <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto drop-shadow-md">آلات مصنوعة بحب وشغف على أيدي أمهر الحرفيين. صوت كناوة العريق بين يديك.</p>
+                <a href="#products" class="bg-primary hover:bg-primary-hover text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300">اكتشف إبداعاتنا</a>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="py-16">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-10">آلاتنا المميزة</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <!-- Product 1: Lmhfor -->
+                    <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden group">
+                        <div class="relative">
+                            <!-- Image Slider -->
+                            <div class="slider-container h-56 w-full overflow-hidden">
+                                <div class="slider-track flex transition-transform duration-500 ease-in-out">
+                                    <img src="https://placehold.co/400x300/c2783e/ffffff?text=المحفور+1" alt="كمبري محفور 1" class="w-full h-full object-cover flex-shrink-0">
+                                    <img src="https://placehold.co/400x300/c2783e/ffffff?text=المحفور+2" alt="كمبري محفور 2" class="w-full h-full object-cover flex-shrink-0">
+                                    <img src="https://placehold.co/400x300/c2783e/ffffff?text=المحفور+3" alt="كمبري محفور 3" class="w-full h-full object-cover flex-shrink-0">
+                                </div>
+                                <button class="slider-btn slider-prev absolute top-1/2 left-2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full z-10">&#10094;</button>
+                                <button class="slider-btn slider-next absolute top-1/2 right-2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full z-10">&#10095;</button>
+                            </div>
+                            <div class="absolute bottom-0 right-0 left-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
+                                <h3 class="text-white text-xl font-bold">الكمبري المحفور (Lmhfor)</h3>
+                            </div>
+                            <div class="order-whatsapp-btn absolute inset-0 bg-black/50 flex items-center justify-center">
+                                <button class="order-btn bg-green-500 text-white py-2 px-6 rounded-full flex items-center" data-name="الكمبري المحفور">
+                                    <i class="fab fa-whatsapp ml-2"></i> اطلب عبر واتساب
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-4 text-center">
+                             <p class="text-gray-600 mb-2">صناعة يدوية بنقوش أصيلة تروي حكايات التراث.</p>
+                            <p class="text-gray-800 text-2xl font-bold">2500 درهم</p>
+                        </div>
+                    </div>
+                    <!-- Product 2: Lfta9i -->
+                    <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden group">
+                        <div class="relative">
+                             <!-- Image Slider -->
+                            <div class="slider-container h-56 w-full overflow-hidden">
+                                <div class="slider-track flex transition-transform duration-500 ease-in-out">
+                                    <img src="https://placehold.co/400x300/8d5b2d/ffffff?text=الفتاقي+1" alt="كمبري فتاقي 1" class="w-full h-full object-cover flex-shrink-0">
+                                    <img src="https://placehold.co/400x300/8d5b2d/ffffff?text=الفتاقي+2" alt="كمبري فتاقي 2" class="w-full h-full object-cover flex-shrink-0">
+                                    <img src="https://placehold.co/400x300/8d5b2d/ffffff?text=الفتاقي+3" alt="كمبري فتاقي 3" class="w-full h-full object-cover flex-shrink-0">
+                                </div>
+                                <button class="slider-btn slider-prev absolute top-1/2 left-2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full z-10">&#10094;</button>
+                                <button class="slider-btn slider-next absolute top-1/2 right-2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full z-10">&#10095;</button>
+                            </div>
+                            <div class="absolute bottom-0 right-0 left-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
+                                <h3 class="text-white text-xl font-bold">الكمبري الفتاقي (Lfta9i)</h3>
+                            </div>
+                             <div class="order-whatsapp-btn absolute inset-0 bg-black/50 flex items-center justify-center">
+                                <button class="order-btn bg-green-500 text-white py-2 px-6 rounded-full flex items-center" data-name="الكمبري الفتاقي">
+                                    <i class="fab fa-whatsapp ml-2"></i> اطلب عبر واتساب
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-4 text-center">
+                            <p class="text-gray-600 mb-2">يتميز بصوته العميق والقوي، مثالي للمعلمين الكبار.</p>
+                            <p class="text-gray-800 text-2xl font-bold">1800 درهم</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="py-16 bg-white">
+            <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://placehold.co/600x400/b45309/ffffff?text=صانع+الكمبري" alt="صانع الكمبري" class="rounded-lg shadow-xl">
+                </div>
+                <div class="md:w-1/2 text-center md:text-right">
+                    <h2 class="text-3xl font-bold mb-4">صنعتنا: إرث يتجدد</h2>
+                    <p class="text-gray-600 leading-relaxed">في "ATMAN GUEMBRI"، كل آلة هي قصة فريدة. نحن نحافظ على تقاليد الصناعة العريقة التي ورثناها عن أجدادنا، مع إضافة لمسة عصرية. نختار أجود أنواع الخشب والجلد لنصنع لك آلة ذات صوت عميق وأصيل، وقطعة فنية تزين فضاءك.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Process Section -->
+        <section id="process" class="py-16">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-4">طريقة عملنا</h2>
+                <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">كل آلة كمبري هي تحفة فنية تتطلب وقتاً وصبراً. هذه هي رحلة طلبك معنا.</p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+                    <!-- Step 1 -->
+                    <div class="flex flex-col items-center">
+                        <div class="step-icon text-black rounded-full h-20 w-20 flex items-center justify-center text-3xl mb-4 shadow-lg">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">1. الطلب عبر واتساب</h3>
+                        <p class="text-gray-600">تواصل معنا عبر واتساب لتأكيد طلبك ومناقشة كل التفاصيل التي تريدها.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="flex flex-col items-center">
+                        <div class="step-icon text-black rounded-full h-20 w-20 flex items-center justify-center text-3xl mb-4 shadow-lg">
+                            <i class="fas fa-hammer"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">2. مرحلة الصنع</h3>
+                        <p class="text-gray-600">بعد تأكيد الطلب، يبدأ حرفيونا في صناعة آلتك يدوياً. (2-3 أسابيع)</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="flex flex-col items-center">
+                        <div class="step-icon text-black rounded-full h-20 w-20 flex items-center justify-center text-3xl mb-4 shadow-lg">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">3. الجودة والضبط</h3>
+                        <p class="text-gray-600">نتأكد من جودة كل التفاصيل ونقوم بضبط الأوتار لضمان صوت مثالي.</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="flex flex-col items-center">
+                        <div class="step-icon text-black rounded-full h-20 w-20 flex items-center justify-center text-3xl mb-4 shadow-lg">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">4. الشحن والتوصيل</h3>
+                        <p class="text-gray-600">يتم تغليف آلتك بعناية فائقة وشحنها إلى عنوانك لتصلك في أمان.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="contact" class="bg-gray-900 text-white pt-12">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-right">
+                    <div>
+                        <h3 class="font-bold text-xl mb-4 text-primary">ATMAN GUEMBRI</h3>
+                        <p class="text-gray-400">نصنع آلات الكمبري بحب وشغف لنحافظ على التراث الموسيقي المغربي الأصيل.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl mb-4">روابط سريعة</h3>
+                        <ul>
+                            <li class="mb-2"><a href="#home" class="text-gray-400 hover:text-white">الرئيسية</a></li>
+                            <li class="mb-2"><a href="#products" class="text-gray-400 hover:text-white">آلاتنا</a></li>
+                            <li class="mb-2"><a href="#about" class="text-gray-400 hover:text-white">عن صنعتنا</a></li>
+                            <li class="mb-2"><a href="#process" class="text-gray-400 hover:text-white">طريقة عملنا</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl mb-4">تواصل معنا</h3>
+                        <p class="text-gray-400 mb-2"><i class="fas fa-phone ml-2"></i> 06 12 34 56 78</p>
+                        <p class="text-gray-400 mb-4"><i class="fas fa-envelope ml-2"></i> contact@atmanguembri.ma</p>
+                        <div class="space-x-4 space-x-reverse">
+                            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f text-2xl"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram text-2xl"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-whatsapp text-2xl"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-tiktok text-2xl"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-t border-gray-700 mt-8 py-4 text-center text-gray-500">
+                    <p>&copy; 2025 ATMAN GUEMBRI. جميع الحقوق محفوظة.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // WhatsApp Order Buttons
+            const orderButtons = document.querySelectorAll('.order-btn');
+            const phoneNumber = '212612345678'; //  <-- BDEL HNA RA9M TELEPHONE DYALK
+
+            orderButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const productName = button.dataset.name;
+                    const message = encodeURIComponent(`السلام عليكم، أريد طلب "${productName}".`);
+                    const whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
+                    window.open(whatsappURL, '_blank');
+                });
+            });
+
+            // Image Sliders
+            const sliders = document.querySelectorAll('.slider-container');
+            sliders.forEach(slider => {
+                const track = slider.querySelector('.slider-track');
+                const slides = Array.from(track.children);
+                const nextButton = slider.querySelector('.slider-next');
+                const prevButton = slider.querySelector('.slider-prev');
+                
+                if (slides.length > 0) {
+                    const slideWidth = slides[0].getBoundingClientRect().width;
+                    let currentIndex = 0;
+
+                    const setSlidePosition = (index) => {
+                        track.style.transform = `translateX(-${slideWidth * index}px)`;
+                    }
+
+                    nextButton.addEventListener('click', () => {
+                        currentIndex++;
+                        if (currentIndex > slides.length - 1) {
+                            currentIndex = 0;
+                        }
+                        setSlidePosition(currentIndex);
+                    });
+
+                    prevButton.addEventListener('click', () => {
+                        currentIndex--;
+                        if (currentIndex < 0) {
+                            currentIndex = slides.length - 1;
+                        }
+                        setSlidePosition(currentIndex);
+                    });
+                }
+            });
+
+            // Scroll Animation for Product Cards
+            const productCards = document.querySelectorAll('.product-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const card = entry.target;
+                        const delay = card.dataset.delay || '0';
+                        card.style.transitionDelay = `${delay}ms`;
+                        card.classList.add('is-visible');
+                        observer.unobserve(card);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            productCards.forEach((card, index) => {
+                card.dataset.delay = index * 200; // Staggered delay
+                observer.observe(card);
+            });
+        });
+    </script>
+
+</body>
+</html>
